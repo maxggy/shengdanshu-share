@@ -9,7 +9,47 @@
   <meta name="description" content="一封来自北极的圣诞祝福信，与一座电影级实时渲染的中文 3D 圣诞奇境：3D 极光穹顶、镜面冰湖、悬浮轨道画廊、冰晶许愿亭、极地列车与 12 种摄像头手势互动。">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>圣诞奇境 — 致你的圣诞来信</title>
-  <script type="module" crossorigin src="./assets/index-Cwfr62_J.js"></script>
+  <script>
+      (() => {
+        const url = new URL(location.href);
+        if (matchMedia('(pointer: coarse)').matches && url.searchParams.get('view') !== 'photos') {
+          document.documentElement.classList.add('mobile-opening');
+        }
+        window.__christmasShareRequest = (function startShareRequest(api, anonKey, url = new URL(location.href), code) {
+  const shareId = url.searchParams.get("s");
+  if (!api || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(shareId || "")) return null;
+  if (code === void 0) {
+    code = new URLSearchParams(url.hash.slice(1)).get("access");
+    if (!code) {
+      try {
+        code = sessionStorage.getItem(`christmas-invitation:${shareId}`);
+      } catch {
+      }
+    }
+  }
+  if (!/^[\w-]{24}$/.test(code || "")) return null;
+  const headers = { "Content-Type": "application/json" };
+  if (anonKey) headers.Authorization = `Bearer ${anonKey}`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15e3);
+  const response = fetch(api, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ shareId, code }),
+    signal: controller.signal,
+    cache: "no-store"
+  }).then(async (result) => ({
+    status: result.status,
+    ok: result.ok,
+    content: result.ok ? await result.json() : null
+  })).finally(() => clearTimeout(timeout));
+  response.catch(() => {
+  });
+  return { shareId, code, response };
+})(...["https://jjlxhowynldcfefgpida.supabase.co/functions/v1/christmas-share","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpqbHhob3d5bmxkY2ZlZmdwaWRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDUyNjcsImV4cCI6MjExMjQ4MTI2N30.9bmzF-w2DFY8NN0Z-sCtJvvp6acGltj1E7ZqsXnvQH0"], url);
+      })();
+    </script>
+  <script type="module" crossorigin src="./assets/index-n9ctmcaE.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-w5KGdVxC.css">
 </head>
 <body class="letter-open cinema-mode" data-mood="aurora">
